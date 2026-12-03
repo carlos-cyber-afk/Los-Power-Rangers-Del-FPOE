@@ -69,6 +69,7 @@ export const api = {
     eliminar: (id) => peticion('DELETE', `/ventas/${id}/`), // 204
   },
   detalles: {
+    listarTodos: async () => lista(await peticion('GET', '/detalles/')),
     listar: async (ventaId) => {
       // Si no hay ventaId o es indefinido, no hace la petición y retorna lista vacía
       if (!ventaId) return [] 

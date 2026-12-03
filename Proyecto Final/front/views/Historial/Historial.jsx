@@ -1,20 +1,8 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+// VISTA: solo dibuja la pantalla Historial
+import { Fragment } from "react";
+import { useHistorial } from "../../controladores/useHistorial";
+import { METODOS } from "../../models/historialModel";
 import "./Historial.css";
-
-/* ============ AJUSTA ESTO A TU BACKEND ============ */
-const API = "http://127.0.0.1:8000/api";
-const RUTA_VENTAS = "/ventas/";
-const RUTA_DETALLES = "/detalles/";
-const RUTA_PRODUCTOS = "/productos/";
-const METODOS = {
-  EFECTIVO: "Efectivo",
-  TRANSFERENCIA: "Transferencia",
-  TARJETA: "Tarjeta",
-};
-/* Campos que se leen de Venta: id, fecha, cliente, metodo_pago */
-/* Campos que se leen de DetalleVenta: venta, producto, cantidad, precio_unitario */
-/* Campos que se leen de Producto: id, nombre */
-/* ================================================== */
 
 const dinero = (n) =>
   Number(n).toLocaleString("es-CO", {
@@ -29,64 +17,11 @@ const fechaLegible = (iso) =>
     timeStyle: "short",
   });
 
-const comoLista = (d) => (Array.isArray(d) ? d : d.results ?? []);
-
 export default function Historial() {
-  const [ventas, setVentas] = useState([]);
-  const [detalles, setDetalles] = useState([]);
-  const [productos, setProductos] = useState([]);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState("");
-  const [busqueda, setBusqueda] = useState("");
-  const [abierta, setAbierta] = useState(null);
-
-  const cargar = async () => {
-    setCargando(true);
-    setError("");
-    try {
-      const [rv, rd, rp] = await Promise.all([
-        fetch(API + RUTA_VENTAS),
-        fetch(API + RUTA_DETALLES),
-        fetch(API + RUTA_PRODUCTOS),
-      ]);
-      if (!rv.ok || !rd.ok || !rp.ok) throw new Error("El servidor respondió con error.");
-      setVentas(comoLista(await rv.json()));
-      setDetalles(comoLista(await rd.json()));
-      setProductos(comoLista(await rp.json()));
-    } catch (e) {
-      setError(`No se pudo cargar el historial. ${e.message}`);
-    } finally {
-      setCargando(false);
-    }
-  };
-
-  useEffect(() => {
-    cargar();
-  }, []);
-
-  const nombreProducto = useMemo(() => {
-    const mapa = {};
-    productos.forEach((p) => (mapa[p.id] = p.nombre));
-    return mapa;
-  }, [productos]);
-
-  const detallesPorVenta = useMemo(() => {
-    const mapa = {};
-    detalles.forEach((d) => {
-      (mapa[d.venta] ??= []).push(d);
-    });
-    return mapa;
-  }, [detalles]);
-
-  const totalDe = (idVenta) =>
-    (detallesPorVenta[idVenta] ?? []).reduce(
-      (suma, d) => suma + (Number(d.cantidad) || 0) * (Number(d.precio_unitario) || 0),
-      0
-    );
-
-  const visibles = ventas.filter((v) =>
-    v.cliente.toLowerCase().includes(busqueda.trim().toLowerCase())
-  );
+  const {
+    cargando, error, busqueda, setBusqueda, abierta, setAbierta, ventas,
+    visibles, cargar, nombreProducto, detallesPorVenta, totalDe,
+  } = useHistorial();
 
   return (
     <section className="historial">

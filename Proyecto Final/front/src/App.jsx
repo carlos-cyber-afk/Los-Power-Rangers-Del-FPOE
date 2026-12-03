@@ -1,15 +1,9 @@
-import { useState } from 'react'
 import './App.css'
-import Productos from './Productos'
-import Ventas from './Ventas'
-import Historial from './Historial'
-
-const enlaces = [
-  { texto: 'Inicio', vista: 'inicio' },
-  { texto: 'Productos', vista: 'productos' },
-  { texto: 'Ventas', vista: 'ventas' },
-  { texto: 'Historial', vista: 'historial' },
-]
+import { enlaces } from '../models/navegacionModel'
+import { useNavegacion } from '../controladores/useNavegacion'
+import Productos from '../views/Productos/Productos'
+import Ventas from '../views/Ventas/Ventas'
+import Historial from '../views/Historial/Historial'
 
 // Dibujo de línea reutilizable para los íconos
 function Icono({ children, tamano = 28 }) {
@@ -40,13 +34,7 @@ const pin = (
 )
 
 function App() {
-  // Qué pantalla se muestra: 'inicio', 'productos', 'ventas' o 'historial'
-  const [vista, setVista] = useState('inicio')
-
-  function ir(e, destino) {
-    e.preventDefault() // evita que el enlace recargue la página
-    setVista(destino)
-  }
+  const { vista, ir, irA } = useNavegacion()
 
   return (
     <div className="app">
@@ -79,13 +67,13 @@ function App() {
             <div className="hero-texto">
               <h1>Comercializadora El Cafetal</h1>
               <p>Lleva el control de tus productos y tus ventas en un solo lugar.</p>
-              <button className="btn btn-dorado" onClick={() => setVista('productos')}>
+              <button className="btn btn-dorado" onClick={() => irA('productos')}>
                 Ir a Productos
               </button>
             </div>
 
             <aside className="hero-panel">
-              <button className="panel-item" onClick={() => setVista('productos')}>
+              <button className="panel-item" onClick={() => irA('productos')}>
                 <Icono>{caja}</Icono>
                 <span>
                   <strong>Productos</strong>
@@ -93,7 +81,7 @@ function App() {
                 </span>
               </button>
 
-              <button className="panel-item" onClick={() => setVista('ventas')}>
+              <button className="panel-item" onClick={() => irA('ventas')}>
                 <Icono>{recibo}</Icono>
                 <span>
                   <strong>Ventas</strong>
@@ -119,7 +107,7 @@ function App() {
                 <span>El sistema calcula el total y descuenta las existencias.</span>
               </div>
             </div>
-            <button className="btn btn-contorno" onClick={() => setVista('ventas')}>
+            <button className="btn btn-contorno" onClick={() => irA('ventas')}>
               Ir a Ventas
             </button>
           </section>

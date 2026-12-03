@@ -1,0 +1,10 @@
+hora,ciudad,temperatura,humedad,origen
+21:12:57,Caicedonia,26.0,59,automática
+21:13:35,Armenia,31.3,86,automática
+21:13:48,Cali,32.3,71,manual
+21:13:48,Cali,22.5,73,automática
+21:14:00,Caicedonia,19.6,56,automática
+21:14:14,Sevilla,27.0,66,automática
+21:14:20,Caicedonia,20.0,92,manual
+21:14:50,Cali,30.6,56,automática
+21:15:55,Cali,24.6,64,automática
